@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Riyad Benalyech - Computer Science Student</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#050505;
+  --bg2:#0a0a0a;
+  --surface:rgba(255,255,255,.03);
+  --surface2:rgba(255,255,255,.06);
+  --border:rgba(255,255,255,.08);
+  --border2:rgba(255,255,255,.12);
+  --text:#f5f5f7;
+  --text2:rgba(245,245,247,.6);
+  --text3:rgba(245,245,247,.35);
+  --accent:#00d4ff;
+  --accent-dim:rgba(0,212,255,.08);
+  --accent-border:rgba(0,212,255,.2);
+  --accent-glow:rgba(0,212,255,.15);
+  --purple:#7b61ff;
+  --card:rgba(255,255,255,.03);
+  --radius:16px;
+  --font:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --max-w:1200px;
+}
+
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--accent);color:var(--bg)}
+
+/* GRAIN OVERLAY */
+body::after{
+  content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.03;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ANIMATED BG GRADIENT */
+body::before{
+  content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 80% 50% at 50% -20%,rgba(0,212,255,.06),transparent),
+             radial-gradient(ellipse 60% 40% at 80% 50%,rgba(123,97,255,.04),transparent),
+             radial-gradient(ellipse 50% 50% at 20% 80%,rgba(0,212,255,.03),transparent);
+  animation:bg-shift 12s ease-in-out infinite alternate;
+}
+@keyframes bg-shift{
+  0%{opacity:.7;transform:scale(1)}
+  100%{opacity:1;transform:scale(1.05)}
+}
+
+/* ANIMATED GRADIENT TEXT */
+.gradient-text{
+  background:linear-gradient(90deg,#00d4ff,#7b61ff,#00d4ff);
+  background-size:200% auto;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  animation:gradient-shift 3s linear infinite;
+}
+@keyframes gradient-shift{to{background-position:200% center}}
+
+/* GLASSMORPHISM */
+.glass{
+  background:rgba(255,255,255,.03);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border:1px solid var(--border);
+}
+
+/* FLOATING ANIMATION */
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* SECTION BORDER GRADIENT */
+.section-border{
+  position:relative;
+}
+.section-border::before{
+  content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:min(80%,600px);height:1px;
+  background:linear-gradient(90deg,transparent,var(--accent-border),transparent);
+  opacity:0;transition:opacity .8s ease;
+}
+.section-border.visible::before{opacity:1}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 clamp(20px,4vw,48px);height:64px;display:flex;align-items:center;justify-content:space-between;background:rgba(5,5,5,.8);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border-bottom:1px solid transparent;transition:border-color .4s ease}
+.nav.scrolled{border-bottom-color:var(--border)}
+.nav-name{font-size:16px;font-weight:700;letter-spacing:-.5px}
+.nav-name span{color:var(--accent)}
+.nav-right{display:flex;align-items:center;gap:32px}
+.nav-links{display:flex;gap:28px}
+.nav-links a{font-size:13px;color:var(--text3);font-weight:500;transition:color .3s ease;position:relative;letter-spacing:.2px}
+.nav-links a:hover{color:var(--text)}
+.nav-links a::after{content:'';position:absolute;bottom:-6px;left:0;width:0;height:1.5px;background:var(--accent);transition:width .3s cubic-bezier(.4,0,.2,1);border-radius:1px}
+.nav-links a:hover::after{width:100%}
+.lang-switch{display:flex;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:10px;padding:3px;gap:2px}
+.lang-btn{padding:5px 12px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;color:var(--text3);transition:all .3s ease;border:none;background:none;font-family:var(--font);letter-spacing:.5px}
+.lang-btn.active{background:var(--accent);color:var(--bg)}
+.hamburger{display:none;background:none;border:1px solid var(--border);color:var(--text);font-size:18px;padding:6px 12px;border-radius:10px;cursor:pointer;transition:border-color .3s}
+.hamburger:hover{border-color:var(--accent)}
+
+/* HERO */
+.hero{min-height:100dvh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:60px;padding:120px clamp(20px,4vw,48px) 80px;max-width:var(--max-w);margin:0 auto}
+.hero-left{max-width:540px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--accent-dim);border:1px solid var(--accent-border);border-radius:100px;padding:7px 16px;font-size:12px;font-weight:600;color:var(--accent);margin-bottom:32px;font-family:var(--mono);animation:float 4s ease-in-out infinite}
+.hero-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.8)}}
+.hero h1{font-size:clamp(40px,5.5vw,64px);font-weight:800;line-height:1.05;letter-spacing:-2.5px;margin-bottom:24px}
+.hero-sub{font-size:16px;color:var(--text2);line-height:1.8;max-width:460px;margin-bottom:36px;font-weight:400}
+.hero-actions{display:flex;gap:14px;align-items:center}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--bg);border:none;border-radius:12px;padding:14px 30px;font-size:14px;font-weight:600;cursor:pointer;transition:all .3s cubic-bezier(.4,0,.2,1);font-family:var(--font)}
+.btn-primary:hover{transform:scale(1.04);box-shadow:0 0 30px var(--accent-glow)}
+.btn-primary:active{transform:scale(.98)}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;background:none;color:var(--text2);border:1px solid var(--border);border-radius:12px;padding:13px 26px;font-size:14px;font-weight:500;cursor:pointer;transition:all .3s cubic-bezier(.4,0,.2,1);font-family:var(--font)}
+.btn-ghost:hover{border-color:rgba(255,255,255,.2);color:var(--text);transform:scale(1.04)}
+.btn-ghost:active{transform:scale(.98)}
+
+/* TERMINAL */
+.hero-right{display:flex;justify-content:flex-end}
+.terminal{background:rgba(255,255,255,.03);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;width:100%;max-width:440px;transition:box-shadow .4s,border-color .4s}
+.terminal:hover{box-shadow:0 0 40px rgba(0,212,255,.08);border-color:var(--accent-border)}
+.terminal-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;background:rgba(0,0,0,.3);border-bottom:1px solid var(--border)}
+.terminal-dot{width:10px;height:10px;border-radius:50%}
+.terminal-file{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--text3)}
+.terminal-body{padding:20px 22px;font-family:var(--mono);font-size:13px;line-height:2;color:var(--accent);min-height:150px}
+.terminal-body .comment{color:var(--text3)}
+.terminal-body .keyword{color:#7b61ff}
+.terminal-body .string{color:#fbbf24}
+.terminal-body .cursor{display:inline-block;width:8px;height:17px;background:var(--accent);animation:blink 1s steps(1) infinite;vertical-align:text-bottom;margin-left:2px}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* SECTIONS */
+.section{padding:120px clamp(20px,4vw,48px);max-width:var(--max-w);margin:0 auto}
+.section-header{margin-bottom:64px;max-width:560px}
+.section-tag{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent);margin-bottom:12px;display:block;letter-spacing:1px;text-transform:uppercase}
+.section-title{font-size:clamp(30px,4vw,44px);font-weight:700;letter-spacing:-1.5px;line-height:1.15;margin-bottom:14px}
+.section-desc{font-size:15px;color:var(--text2);line-height:1.8}
+
+/* PROJECTS - alternating full-width showcase */
+.project-row{padding:80px clamp(20px,4vw,48px);max-width:var(--max-w);margin:0 auto}
+.project-row:first-of-type{padding-top:0}
+.project-inner{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.project-inner.flip{direction:rtl}
+.project-inner.flip>*{direction:ltr}
+.project-meta{font-family:var(--mono);font-size:11px;color:var(--text3);margin-bottom:10px;display:flex;align-items:center;gap:12px}
+.project-type-badge{padding:5px 12px;border-radius:8px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px}
+.type-web{background:rgba(123,97,255,.1);color:#a78bfa;border:1px solid rgba(123,97,255,.2)}
+.type-fin{background:var(--accent-dim);color:var(--accent);border:1px solid var(--accent-border)}
+.type-infra{background:rgba(251,191,36,.08);color:#fbbf24;border:1px solid rgba(251,191,36,.15)}
+.project-name{font-size:clamp(26px,3vw,34px);font-weight:700;letter-spacing:-.5px;margin-bottom:8px}
+.project-tagline{color:var(--text2);font-size:14px;margin-bottom:22px}
+.project-desc{color:var(--text2);font-size:14px;line-height:1.85;margin-bottom:28px}
+.tech-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.tech-pill{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:8px;padding:5px 12px;font-size:11px;color:var(--text2);font-family:var(--mono);transition:all .3s ease}
+.tech-pill:hover{border-color:var(--accent-border);color:var(--accent);background:var(--accent-dim)}
+.feature-list{display:grid;gap:14px}
+.feature-item{display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:start}
+.feature-dot{width:36px;height:36px;border-radius:10px;background:var(--accent-dim);border:1px solid var(--accent-border);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;transition:all .3s ease}
+.feature-item:hover .feature-dot{background:rgba(0,212,255,.15);border-color:rgba(0,212,255,.35);transform:scale(1.1)}
+.feature-item h4{font-size:13px;font-weight:600;margin-bottom:3px}
+.feature-item p{font-size:12px;color:var(--text3);line-height:1.6}
+
+/* PROJECT VISUAL SIDE - glassmorphism window */
+.project-visual{background:rgba(255,255,255,.03);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:all .4s cubic-bezier(.4,0,.2,1)}
+.project-visual:hover{box-shadow:0 0 40px var(--accent-glow);border-color:rgba(0,212,255,.25)}
+.project-visual-header{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px}
+.project-visual-header span{font-family:var(--mono);font-size:11px;color:var(--text3)}
+.project-visual-body{padding:24px}
+
+/* EXPANDABLE ARCH */
+.expand-btn{display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid var(--border);color:var(--text2);border-radius:10px;padding:9px 18px;font-size:12px;cursor:pointer;transition:all .3s ease;font-family:var(--font);margin-top:16px}
+.expand-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-dim)}
+.expand-btn .arrow{transition:transform .3s ease;display:inline-block;font-size:10px}
+.expand-btn.open .arrow{transform:rotate(180deg)}
+.project-details{max-height:0;overflow:hidden;transition:max-height .5s ease}
+.project-details.open{max-height:3000px}
+
+/* SKILLS - 2 col glassmorphism */
+.skills-container{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.skill-block{background:rgba(255,255,255,.03);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px;transition:all .4s cubic-bezier(.4,0,.2,1)}
+.skill-block:hover{border-color:var(--accent-border);box-shadow:0 0 30px rgba(0,212,255,.06)}
+.skill-block-title{font-size:14px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.skill-block-title .skill-icon{width:28px;height:28px;border-radius:8px;background:var(--accent-dim);border:1px solid var(--accent-border);display:flex;align-items:center;justify-content:center;font-size:14px}
+.skill-tags{display:flex;flex-wrap:wrap;gap:8px}
+.skill-tag{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:8px;padding:5px 12px;font-size:11px;color:var(--text2);font-family:var(--mono);transition:all .3s ease;cursor:default}
+.skill-tag:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-dim);transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,212,255,.1)}
+
+/* ABOUT - left card + right text */
+.about-layout{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:start}
+.about-card{background:rgba(255,255,255,.03);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:var(--radius);padding:32px;transition:all .4s ease}
+.about-card:hover{border-color:var(--accent-border);box-shadow:0 0 30px rgba(0,212,255,.06)}
+.about-card h3{font-size:17px;font-weight:600;margin-bottom:22px;display:flex;align-items:center;gap:10px}
+.about-card h3::before{content:'';width:3px;height:20px;background:var(--accent);border-radius:2px}
+.info-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border);font-size:13px}
+.info-row:last-child{border-bottom:none}
+.info-label{color:var(--text3)}
+.info-value{font-weight:500;text-align:right}
+.keuze-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.keuze-pill{padding:6px 14px;border-radius:8px;font-size:11px;font-weight:600;font-family:var(--mono);animation:float 5s ease-in-out infinite}
+.keuze-pill:nth-child(2){animation-delay:.5s}
+.keuze-pill:nth-child(3){animation-delay:1s}
+.kp-dc{background:rgba(123,97,255,.1);color:#a5b4fc;border:1px solid rgba(123,97,255,.15)}
+.kp-sa{background:rgba(251,191,36,.08);color:#fbbf24;border:1px solid rgba(251,191,36,.12)}
+.kp-cy{background:rgba(244,63,94,.08);color:#fb7185;border:1px solid rgba(244,63,94,.12)}
+.about-profile{font-size:15px;color:var(--text2);line-height:1.9}
+
+/* CONTACT - split layout */
+.contact-section{padding:120px clamp(20px,4vw,48px) 140px;max-width:var(--max-w);margin:0 auto}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.contact-left .section-title{margin-bottom:16px}
+.contact-left .section-desc{margin-bottom:0}
+.contact-links{display:flex;flex-direction:column;gap:14px}
+.contact-link{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.03);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:var(--radius);padding:18px 22px;font-size:14px;font-weight:500;color:var(--text);transition:all .4s cubic-bezier(.4,0,.2,1)}
+.contact-link:hover{border-color:var(--accent-border);transform:translateX(8px);box-shadow:0 0 30px rgba(0,212,255,.08)}
+.contact-link:hover .link-icon{background:rgba(0,212,255,.15);border-color:rgba(0,212,255,.35)}
+.contact-link .link-icon{width:40px;height:40px;border-radius:10px;background:var(--accent-dim);border:1px solid var(--accent-border);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;transition:all .3s ease}
+.contact-link .link-label{font-size:11px;color:var(--text3);display:block;margin-bottom:3px;letter-spacing:.3px}
+
+/* STATS ROW */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:var(--max-w);margin:0 auto;padding:0 clamp(20px,4vw,48px) 80px}
+.stat-card{background:rgba(255,255,255,.03);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px;text-align:center;transition:all .4s cubic-bezier(.4,0,.2,1)}
+.stat-card:hover{border-color:var(--accent-border);box-shadow:0 0 30px rgba(0,212,255,.06);transform:translateY(-4px)}
+.stat-number{font-size:clamp(32px,4vw,48px);font-weight:800;letter-spacing:-1.5px;background:linear-gradient(135deg,var(--accent),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:6px}
+.stat-label{font-size:12px;color:var(--text3);font-family:var(--mono);text-transform:uppercase;letter-spacing:1px}
+
+/* PROJECT HIGHLIGHT */
+.project-highlight{margin-top:20px;padding:16px 20px;background:rgba(0,212,255,.04);border:1px solid rgba(0,212,255,.1);border-radius:12px;font-size:12px;color:var(--text2);line-height:1.7;font-family:var(--mono)}
+.project-highlight strong{color:var(--accent);font-weight:600}
+
+/* ABOUT INTERESTS */
+.about-interests{margin-top:28px}
+.about-interests h4{font-size:14px;font-weight:600;margin-bottom:14px;color:var(--text)}
+.interest-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.interest-item{display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:10px;font-size:12px;color:var(--text2);transition:all .3s ease}
+.interest-item:hover{border-color:var(--accent-border);color:var(--accent)}
+
+/* FOOTER */
+.footer{text-align:center;padding:28px;border-top:1px solid var(--border);font-size:12px;color:var(--text3);letter-spacing:.3px}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.4,0,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* STAGGER CHILDREN */
+.stagger>.reveal-child{opacity:0;transform:translateY(20px);transition:opacity .5s cubic-bezier(.4,0,.2,1),transform .5s cubic-bezier(.4,0,.2,1)}
+.stagger.visible>.reveal-child{opacity:1;transform:translateY(0)}
+.stagger.visible>.reveal-child:nth-child(1){transition-delay:0s}
+.stagger.visible>.reveal-child:nth-child(2){transition-delay:.08s}
+.stagger.visible>.reveal-child:nth-child(3){transition-delay:.16s}
+.stagger.visible>.reveal-child:nth-child(4){transition-delay:.24s}
+.stagger.visible>.reveal-child:nth-child(5){transition-delay:.32s}
+.stagger.visible>.reveal-child:nth-child(6){transition-delay:.4s}
+.stagger.visible>.reveal-child:nth-child(7){transition-delay:.48s}
+.stagger.visible>.reveal-child:nth-child(8){transition-delay:.56s}
+
+/* CARD PERSPECTIVE TILT */
+.tilt-card{transition:transform .4s cubic-bezier(.4,0,.2,1)}
+.tilt-card:hover{transform:perspective(800px) rotateY(-2deg) rotateX(2deg)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .nav{height:56px;padding:0 16px}
+  .hamburger{display:block}
+  .nav-right .nav-links{display:none}
+  .nav-links.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:rgba(5,5,5,.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:20px 24px;gap:14px;border-bottom:1px solid var(--border)}
+  .nav-links.open a{display:block;padding:10px 0;font-size:16px;color:var(--text2)}
+  .hero{grid-template-columns:1fr;min-height:auto;padding:100px 20px 56px;gap:36px}
+  .hero-right{justify-content:center}
+  .terminal{max-width:100%}
+  .section{padding:80px 20px}
+  .project-row{padding:56px 20px}
+  .project-inner,.project-inner.flip{grid-template-columns:1fr;direction:ltr}
+  .skills-container{grid-template-columns:1fr}
+  .about-layout{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .contact-section{padding:80px 20px 100px}
+  .hero h1{letter-spacing:-1.5px}
+  .stats-row{grid-template-columns:repeat(2,1fr);padding:0 20px 60px}
+  .interest-grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .hero-actions{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-name">Riyad<span>.</span></div>
+  <button class="hamburger" id="hamburger" onclick="toggleMobile()">&#9776;</button>
+  <div class="nav-right">
+    <div class="nav-links" id="navLinks">
+      <a href="#projects" onclick="scrollTo_('projects')" data-i18n="nav_projects">Projects</a>
+      <a href="#skills" onclick="scrollTo_('skills')" data-i18n="nav_skills">Skills</a>
+      <a href="#about" onclick="scrollTo_('about')" data-i18n="nav_about">About</a>
+      <a href="#contact" onclick="scrollTo_('contact')" data-i18n="nav_contact">Contact</a>
+    </div>
+    <div class="lang-switch">
+      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('fr')">FR</button>
+      <button class="lang-btn" onclick="setLang('nl')">NL</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge"><span class="dot"></span><span data-i18n="hero_badge">Looking for internship - Feb-May 2027</span></div>
+    <h1><span data-i18n="hero_title_1">Computer Science </span><span class="gradient-text" data-i18n="hero_title_2">Student</span></h1>
+    <p class="hero-sub" data-i18n="hero_sub">3rd year Applied Computer Science at Odisee University of Applied Sciences, Brussels. Specialized in Digital Consulting, System Administration and Cybersecurity.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">
+        <span data-i18n="hero_cta">Explore my projects</span>
+      </button>
+      <a class="btn-ghost" href="#contact" onclick="scrollTo_('contact')">
+        <span data-i18n="hero_contact_btn">Get in touch</span>
+      </a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="terminal tilt-card">
+      <div class="terminal-bar">
+        <div class="terminal-dot" style="background:#ff5f57"></div>
+        <div class="terminal-dot" style="background:#febc2e"></div>
+        <div class="terminal-dot" style="background:#28c840"></div>
+        <span class="terminal-file">portfolio.js</span>
+      </div>
+      <div class="terminal-body" id="terminal-text"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-row reveal">
+  <div class="stat-card">
+    <div class="stat-number">3</div>
+    <div class="stat-label" data-i18n="stat_projects">Projects built</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number">3</div>
+    <div class="stat-label" data-i18n="stat_langs">Languages spoken</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number">3</div>
+    <div class="stat-label" data-i18n="stat_specs">Specializations</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number">15+</div>
+    <div class="stat-label" data-i18n="stat_tech">Technologies</div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section class="section section-border" id="projects">
+  <div class="section-header reveal">
+    <span class="section-tag" data-i18n="section_projects_label">Academic projects</span>
+    <h2 class="section-title" data-i18n="section_projects_title">What I've built</h2>
+    <p class="section-desc" data-i18n="section_projects_desc">Three projects completed during my second year at Odisee, covering full-stack development, fintech and systems infrastructure.</p>
+  </div>
+</section>
+
+<!-- PROJECT 1 - MirrorHire -->
+<div class="project-row reveal">
+  <div class="project-inner">
+    <div>
+      <div class="project-meta">
+        <span class="project-type-badge type-web">Web App + AI</span>
+      </div>
+      <h3 class="project-name">MirrorHire</h3>
+      <p class="project-tagline" data-i18n="mh_tagline">AI-powered job interview simulator</p>
+      <p class="project-desc" data-i18n="mh_desc">Full web application enabling candidates to practice job interviews with an AI recruiter. The user configures the company, position and language, then exchanges in real-time with an AI avatar asking tailored questions. At the end, a detailed scoring evaluates communication, expertise, motivation and stress management. Built with Node.js and Express, powered by Groq API with LLaMA 3.3 70B model. Features /api/chat, /api/score and /api/status endpoints with JSON mode scoring on 4 axes, all scores out of 100 with personalized feedback. Free Groq API - no credit card needed.</p>
+      <div class="tech-row">
+        <span class="tech-pill">Node.js</span>
+        <span class="tech-pill">Express.js</span>
+        <span class="tech-pill">Groq API</span>
+        <span class="tech-pill">LLaMA 3.3 70B</span>
+        <span class="tech-pill">HTML/CSS/JS</span>
+        <span class="tech-pill">REST API</span>
+      </div>
+      <button class="expand-btn" onclick="toggleDetails(this,'mh-details')">
+        <span data-i18n="btn_details">View architecture</span>
+        <span class="arrow">&#9660;</span>
+      </button>
+      <div class="project-details" id="mh-details">
+        <div style="margin-top:20px;background:rgba(255,255,255,.03);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:var(--radius);padding:24px">
+          <div style="font-family:var(--mono);font-size:11px;color:var(--accent);margin-bottom:16px;letter-spacing:1.5px;text-transform:uppercase" data-i18n="mh_arch_title">System architecture</div>
+          <svg viewBox="0 0 750 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px">
+            <rect x="20" y="90" width="150" height="100" rx="12" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.08)"/>
+            <text x="95" y="125" text-anchor="middle" fill="#00d4ff" font-family="Inter,sans-serif" font-size="13" font-weight="700">Client</text>
+            <text x="95" y="148" text-anchor="middle" fill="rgba(245,245,247,.6)" font-family="Inter,sans-serif" font-size="10">HTML/CSS/JS</text>
+            <text x="95" y="165" text-anchor="middle" fill="rgba(245,245,247,.6)" font-family="Inter,sans-serif" font-size="10">Video interface</text>
+            <text x="95" y="178" text-anchor="middle" fill="rgba(245,245,247,.35)" font-family="Inter,sans-serif" font-size="9">Light/dark theme</text>
+            <rect x="250" y="60" width="170" height="160" rx="12" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.08)"/>
+            <text x="335" y="95" text-anchor="middle" fill="#7b61ff" font-family="Inter,sans-serif" font-size="13" font-weight="700">Express Server</text>
+            <text x="335" y="118" text-anchor="middle" fill="rgba(245,245,247,.6)" font-family="Inter,sans-serif" font-size="10">POST /api/chat</text>
+            <text x="335" y="135" text-anchor="middle" fill="rgba(245,245,247,.6)" font-family="Inter,sans-serif" font-size="10">POST /api/score</text>
+            <text x="335" y="152" text-anchor="middle" fill="rgba(245,245,247,.6)" font-family="Inter,sans-serif" font-size="10">GET /api/status</text>
+            <text x="335" y="175" text-anchor="middle" fill="rgba(245,245,247,.35)" font-family="Inter,sans-serif" font-size="9">Node.js + dotenv</text>
+            <text x="335" y="192" text-anchor="middle" fill="rgba(245,245,247,.35)" font-family="Inter,sans-serif" font-size="9">Port 3000</text>
+            <rect x="520" y="90" width="200" height="100" rx="12" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.08)"/>
+            <text x="620" y="125" text-anchor="middle" fill="#fbbf24" font-family="Inter,sans-serif" font-size="13" font-weight="700">Groq Cloud API</text>
+            <text x="620" y="148" text-anchor="middle" fill="rgba(245,245,247,.6)" font-family="Inter,sans-serif" font-size="10">LLaMA 3.3 70B</text>
+            <text x="620" y="165" text-anchor="middle" fill="rgba(245,245,247,.6)" font-family="Inter,sans-serif" font-size="10">JSON mode scoring</text>
+            <text x="620" y="178" text-anchor="middle" fill="rgba(245,245,247,.35)" font-family="Inter,sans-serif" font-size="9">Free, high performance</text>
+            <line x1="170" y1="130" x2="247" y2="130" stroke="#00d4ff" stroke-width="2" marker-end="url(#a1)"/>
+            <text x="208" y="122" text-anchor="middle" fill="#00d4ff" font-size="9" font-family="JetBrains Mono,monospace">fetch</text>
+            <line x1="247" y1="150" x2="170" y2="150" stroke="#7b61ff" stroke-width="2" marker-end="url(#a2)"/>
+            <text x="208" y="164" text-anchor="middle" fill="#7b61ff" font-size="9" font-family="JetBrains Mono,monospace">JSON</text>
+            <line x1="420" y1="130" x2="517" y2="130" stroke="#fbbf24" stroke-width="2" marker-end="url(#a3)"/>
+            <text x="468" y="122" text-anchor="middle" fill="#fbbf24" font-size="9" font-family="JetBrains Mono,monospace">OpenAI fmt</text>
+            <line x1="517" y1="150" x2="420" y2="150" stroke="#00d4ff" stroke-width="2" marker-end="url(#a4)"/>
+            <text x="468" y="164" text-anchor="middle" fill="#00d4ff" font-size="9" font-family="JetBrains Mono,monospace">completion</text>
+            <defs>
+              <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#00d4ff"/></marker>
+              <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7b61ff"/></marker>
+              <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24"/></marker>
+              <marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#00d4ff"/></marker>
+            </defs>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="project-visual tilt-card">
+      <div class="project-visual-header">
+        <div class="terminal-dot" style="background:#ff5f57;width:8px;height:8px"></div>
+        <div class="terminal-dot" style="background:#febc2e;width:8px;height:8px"></div>
+        <div class="terminal-dot" style="background:#28c840;width:8px;height:8px"></div>
+        <span>features.json</span>
+      </div>
+      <div class="project-visual-body">
+        <div class="feature-list stagger" data-stagger>
+          <div class="feature-item reveal-child">
+            <div class="feature-dot">&#129302;</div>
+            <div>
+              <h4 data-i18n="mh_f1_t">Conversational AI</h4>
+              <p data-i18n="mh_f1_d">LLaMA 3.3 integration via Groq for contextual and natural responses in French, Dutch and English.</p>
+            </div>
+          </div>
+          <div class="feature-item reveal-child">
+            <div class="feature-dot">&#128202;</div>
+            <div>
+              <h4 data-i18n="mh_f2_t">Automated scoring</h4>
+              <p data-i18n="mh_f2_d">JSON mode scoring on 4 axes - communication, expertise, motivation, stress management - with scores out of 100 and personalized feedback.</p>
+            </div>
+          </div>
+          <div class="feature-item reveal-child">
+            <div class="feature-dot">&#127909;</div>
+            <div>
+              <h4 data-i18n="mh_f3_t">Video interface</h4>
+              <p data-i18n="mh_f3_d">Video call simulation with animated avatar, timer, visual indicators and progress bar.</p>
+            </div>
+          </div>
+          <div class="feature-item reveal-child">
+            <div class="feature-dot">&#127760;</div>
+            <div>
+              <h4 data-i18n="mh_f4_t">Trilingual</h4>
+              <p data-i18n="mh_f4_d">Interface and interviews available in French, Dutch and English with dynamic switching. Free Groq API - no credit card needed.</p>
+            </div>
+          </div>
+          <div class="feature-item reveal-child">
+            <div class="feature-dot">&#9881;</div>
+            <div>
+              <h4 data-i18n="mh_f5_t">Configurable sessions</h4>
+              <p data-i18n="mh_f5_d">User chooses company name, job position, interview language and difficulty before starting. The AI adapts all questions to the specific context.</p>
+            </div>
+          </div>
+          <div class="feature-item reveal-child">
+            <div class="feature-dot">&#9889;</div>
+            <div>
+              <h4 data-i18n="mh_f6_t">Real-time streaming</h4>
+              <p data-i18n="mh_f6_d">Instant AI responses powered by Groq's ultra-fast inference engine. Sub-second latency for natural conversation flow.</p>
+            </div>
+          </div>
+        </div>
+        <div class="project-highlight" data-i18n="mh_highlight"><strong>Key learning:</strong> API integration, prompt engineering for structured JSON outputs, real-time client-server communication, and building a complete product from scratch with no framework.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECT 2 - PingFin/Bankius -->
+<div class="project-row reveal">
+  <div class="project-inner flip">
+    <div>
+      <div class="project-meta">
+        <span class="project-type-badge type-fin">Fintech</span>
+      </div>
+      <h3 class="project-name">PingFin - Bankius</h3>
+      <p class="project-tagline" data-i18n="pf_tagline">Banking platform for payment processing</p>
+      <p class="project-desc" data-i18n="pf_desc">Full-stack banking application simulating complete interbank payment processing. Full Docker Compose setup with Node.js app, MySQL 8.0 and React frontend (Vite). Features Dashboard, Accounts, NewPayment, OutgoingPayments, IncomingPayments, Acknowledgements and EventLog pages. Backend uses Repository pattern with services layer and Bearer token authentication. Connected to central clearing bank via external Docker network (pingfin_net) with health checks on MySQL.</p>
+      <div class="tech-row">
+        <span class="tech-pill">React</span>
+        <span class="tech-pill">Vite</span>
+        <span class="tech-pill">Node.js</span>
+        <span class="tech-pill">Express.js</span>
+        <span class="tech-pill">MySQL 8.0</span>
+        <span class="tech-pill">Docker Compose</span>
+        <span class="tech-pill">REST API</span>
+      </div>
+      <button class="expand-btn" onclick="toggleDetails(this,'pf-details')">
+        <span data-i18n="btn_details">View architecture</span>
+        <span class="arrow">&#9660;</span>
+      </button>
+      <div class="project-details" id="pf-details">
+        <div style="margin-top:20px;background:rgba(255,255,255,.03);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:var(--radius);padding:24px">
+          <div style="font-family:var(--mono);font-size:11px;color:var(--accent);margin-bottom:16px;letter-spacing:1.5px;text-transform:uppercase" data-i18n="pf_arch_title">System architecture</div>
+          <svg viewBox="0 0 750 340" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px">
+            <rect x="20" y="30" width="160" height="120" rx="12" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.08)"/>
+            <text x="100" y="60" text-anchor="middle" fill="#00d4ff" font-family="Inter,sans-serif" font-size="13" font-weight="700">React Frontend</text>
+            <text x="100" y="82" text-anchor="middle" fill="rgba(245,245,247,.6)" font-family="Inter,sans-serif" font-size="10">Vite + 7 pages</text>
+            <text x="100" y="99" text-anchor="middle" fill="rgba(245,245,247,.6)" font-family="Inter,sans-serif" font-size="10">Dashboard, Accounts</text>
+            <text x="100" y="116" text-anchor="middle" fill="rgba(245,245,247,.6)" font-family="Inter,sans-serif" font-size="10">Payments, EventLog</text>
+            <text x="100" y="133" text-anchor="middle" fill="rgba(245,245,247,.35)" font-family="Inter,sans-serif" font-size="9">KPICard, DataTable...</text>
+            <rect x="260" y="30" width="170" height="120" rx="12" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.08)"/>
+            <text x="345" y="60" text-anchor="middle" fill="#7b61ff" font-family="Inter,sans-serif" font-size="13" font-weight="700">Express API</text>
+            <text x="345" y="82" text-anchor="middle" fill="rgba(245,245,247,.6)" font-family="Inter,sans-serif" font-size="10">Repository pattern</text>
+            <text x="345" y="99" text-anchor="middle" fill="rgba(245,245,247,.6)" font-family="Inter,sans-serif" font-size="10">Services layer</text>
+            <text x="345" y="116" text-anchor="middle" fill="rgba(245,245,247,.6)" font-family="Inter,sans-serif" font-size="10">Bearer token auth</text>
+            <text x="345" y="133" text-anchor="middle" fill="rgba(245,245,247,.35)" font-family="Inter,sans-serif" font-size="9">Node.js + Express</text>
+            <rect x="520" y="30" width="180" height="120" rx="12" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.08)"/>
+            <text x="610" y="60" text-anchor="middle" fill="#fbbf24" font-family="Inter,sans-serif" font-size="13" font-weight="700">MySQL 8.0</text>
+            <text x="610" y="82" text-anchor="middle" fill="rgba(245,245,247,.6)" font-family="Inter,sans-serif" font-size="10">Accounts, Payments</text>
+            <text x="610" y="99" text-anchor="middle" fill="rgba(245,245,247,.6)" font-family="Inter,sans-serif" font-size="10">Transactions, Events</text>
+            <text x="610" y="116" text-anchor="middle" fill="rgba(245,245,247,.35)" font-family="Inter,sans-serif" font-size="9">Health checks enabled</text>
+            <rect x="180" y="210" width="400" height="100" rx="12" fill="rgba(255,255,255,.02)" stroke="rgba(0,212,255,.15)" stroke-dasharray="6 3"/>
+            <text x="380" y="240" text-anchor="middle" fill="#00d4ff" font-family="Inter,sans-serif" font-size="12" font-weight="600">Docker Compose</text>
+            <text x="380" y="260" text-anchor="middle" fill="rgba(245,245,247,.6)" font-family="Inter,sans-serif" font-size="10">External network: pingfin_net</text>
+            <text x="380" y="278" text-anchor="middle" fill="rgba(245,245,247,.6)" font-family="Inter,sans-serif" font-size="10">Connected to Central Clearing Bank</text>
+            <text x="380" y="296" text-anchor="middle" fill="rgba(245,245,247,.35)" font-family="Inter,sans-serif" font-size="9">OB &rarr; CB &rarr; BB settlement flow</text>
+            <line x1="180" y1="85" x2="257" y2="85" stroke="#00d4ff" stroke-width="2" marker-end="url(#p1)"/>
+            <line x1="430" y1="85" x2="517" y2="85" stroke="#fbbf24" stroke-width="2" marker-end="url(#p2)"/>
+            <line x1="345" y1="150" x2="345" y2="207" stroke="rgba(0,212,255,.4)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <defs>
+              <marker id="p1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#00d4ff"/></marker>
+              <marker id="p2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24"/></marker>
+            </defs>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="project-visual tilt-card">
+      <div class="project-visual-header">
+        <div class="terminal-dot" style="background:#ff5f57;width:8px;height:8px"></div>
+        <div class="terminal-dot" style="background:#febc2e;width:8px;height:8px"></div>
+        <div class="terminal-dot" style="background:#28c840;width:8px;height:8px"></div>
+        <span>features.json</span>
+      </div>
+      <div class="project-visual-body">
+        <div class="feature-list stagger" data-stagger>
+          <div class="feature-item reveal-child">
+            <div class="feature-dot">&#128179;</div>
+            <div>
+              <h4 data-i18n="pf_f1_t">Payment pipeline</h4>
+              <p data-i18n="pf_f1_d">Complete OB - CB - BB flow with validation, clearing and settlement between banks. Repository pattern backend with services layer.</p>
+            </div>
+          </div>
+          <div class="feature-item reveal-child">
+            <div class="feature-dot">&#128200;</div>
+            <div>
+              <h4 data-i18n="pf_f2_t">Real-time dashboard</h4>
+              <p data-i18n="pf_f2_d">KPIs, visual pipeline, top balances and recent transactions. Components: KPICard, DataTable, StatusPill, POTimeline, Modal, Pagination, CodeBadge.</p>
+            </div>
+          </div>
+          <div class="feature-item reveal-child">
+            <div class="feature-dot">&#128051;</div>
+            <div>
+              <h4 data-i18n="pf_f3_t">Docker Compose</h4>
+              <p data-i18n="pf_f3_d">Containerized deployment with Node.js, MySQL 8.0 and React (Vite). Connected to central clearing bank via pingfin_net with health checks.</p>
+            </div>
+          </div>
+          <div class="feature-item reveal-child">
+            <div class="feature-dot">&#128274;</div>
+            <div>
+              <h4 data-i18n="pf_f4_t">Authentication</h4>
+              <p data-i18n="pf_f4_d">Bearer token authentication with secret key. Clearing bank communication for interbank settlements.</p>
+            </div>
+          </div>
+          <div class="feature-item reveal-child">
+            <div class="feature-dot">&#128196;</div>
+            <div>
+              <h4 data-i18n="pf_f5_t">7 full pages</h4>
+              <p data-i18n="pf_f5_d">Dashboard, Accounts, NewPayment, OutgoingPayments, IncomingPayments, Acknowledgements and EventLog. Each with dedicated UI components and state management.</p>
+            </div>
+          </div>
+          <div class="feature-item reveal-child">
+            <div class="feature-dot">&#128295;</div>
+            <div>
+              <h4 data-i18n="pf_f6_t">Reusable UI components</h4>
+              <p data-i18n="pf_f6_d">Custom component library: KPICard, DataTable, StatusPill, POTimeline, Modal, Pagination and CodeBadge. Designed for consistency across all pages.</p>
+            </div>
+          </div>
+        </div>
+        <div class="project-highlight" data-i18n="pf_highlight"><strong>Key learning:</strong> Full-stack architecture with microservices, Docker networking, database design, React component architecture and understanding interbank payment flows (SEPA-like).</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECT 3 - VMware -->
+<div class="project-row reveal">
+  <div class="project-inner">
+    <div>
+      <div class="project-meta">
+        <span class="project-type-badge type-infra">Infrastructure</span>
+      </div>
+      <h3 class="project-name">VMware vSphere</h3>
+      <p class="project-tagline" data-i18n="vm_tagline">Virtualization infrastructure with vMotion</p>
+      <p class="project-desc" data-i18n="vm_desc">Complete infrastructure project across 3 chapters: Installation, Configuration and Windows VM on ESXi. Set up a VMware vSphere environment with two ESXi servers using nested virtualization (VMware Workstation hosting ESXi), a vCenter Server, Active Directory domain (odisee.local), and shared iSCSI storage. Final goal: performing vMotion - live migration between ESXi USA and ESXi Brussels. Included presentations on vSphere, vCenter and vMotion.</p>
+      <div class="tech-row">
+        <span class="tech-pill">VMware ESXi</span>
+        <span class="tech-pill">vCenter</span>
+        <span class="tech-pill">Active Directory</span>
+        <span class="tech-pill">DNS</span>
+        <span class="tech-pill">iSCSI</span>
+        <span class="tech-pill">vMotion</span>
+        <span class="tech-pill">Windows Server</span>
+        <span class="tech-pill">VMFS 6</span>
+      </div>
+      <button class="expand-btn" onclick="toggleDetails(this,'vm-details')">
+        <span data-i18n="btn_details">View architecture</span>
+        <span class="arrow">&#9660;</span>
+      </button>
+      <div class="project-details" id="vm-details">
+        <div style="margin-top:20px;background:rgba(255,255,255,.03);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:var(--radius);padding:24px">
+          <div style="font-family:var(--mono);font-size:11px;color:var(--accent);margin-bottom:16px;letter-spacing:1.5px;text-transform:uppercase" data-i18n="vm_arch_title">Infrastructure topology</div>
+          <svg viewBox="0 0 750 350" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px">
+            <rect x="250" y="10" width="220" height="60" rx="12" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.08)"/>
+            <text x="360" y="35" text-anchor="middle" fill="#fbbf24" font-family="Inter,sans-serif" font-size="13" font-weight="700">VMware Workstation</text>
+            <text x="360" y="55" text-anchor="middle" fill="rgba(245,245,247,.35)" font-family="Inter,sans-serif" font-size="9">Host machine - VT-x/EPT enabled</text>
+            <rect x="20" y="120" width="180" height="110" rx="12" fill="rgba(255,255,255,.03)" stroke="rgba(0,212,255,.15)"/>
+            <text x="110" y="148" text-anchor="middle" fill="#00d4ff" font-family="Inter,sans-serif" font-size="13" font-weight="700">ESXi USA</text>
+            <text x="110" y="170" text-anchor="middle" fill="rgba(245,245,247,.6)" font-family="Inter,sans-serif" font-size="10">Nested ESXi server</text>
+            <text x="110" y="187" text-anchor="middle" fill="rgba(245,245,247,.6)" font-family="Inter,sans-serif" font-size="10">Windows VM guest</text>
+            <text x="110" y="204" text-anchor="middle" fill="rgba(245,245,247,.35)" font-family="Inter,sans-serif" font-size="9">vMotion source</text>
+            <rect x="530" y="120" width="180" height="110" rx="12" fill="rgba(255,255,255,.03)" stroke="rgba(123,97,255,.15)"/>
+            <text x="620" y="148" text-anchor="middle" fill="#7b61ff" font-family="Inter,sans-serif" font-size="13" font-weight="700">ESXi Brussels</text>
+            <text x="620" y="170" text-anchor="middle" fill="rgba(245,245,247,.6)" font-family="Inter,sans-serif" font-size="10">Nested ESXi server</text>
+            <text x="620" y="187" text-anchor="middle" fill="rgba(245,245,247,.6)" font-family="Inter,sans-serif" font-size="10">vMotion destination</text>
+            <text x="620" y="204" text-anchor="middle" fill="rgba(245,245,247,.35)" font-family="Inter,sans-serif" font-size="9">Live migration target</text>
+            <rect x="260" y="120" width="210" height="110" rx="12" fill="rgba(255,255,255,.03)" stroke="rgba(251,191,36,.15)"/>
+            <text x="365" y="148" text-anchor="middle" fill="#fbbf24" font-family="Inter,sans-serif" font-size="13" font-weight="700">vCenter Server</text>
+            <text x="365" y="170" text-anchor="middle" fill="rgba(245,245,247,.6)" font-family="Inter,sans-serif" font-size="10">Central management</text>
+            <text x="365" y="187" text-anchor="middle" fill="rgba(245,245,247,.6)" font-family="Inter,sans-serif" font-size="10">Cluster + vMotion</text>
+            <text x="365" y="204" text-anchor="middle" fill="rgba(245,245,247,.35)" font-family="Inter,sans-serif" font-size="9">Manages both ESXi hosts</text>
+            <rect x="180" y="270" width="360" height="70" rx="12" fill="rgba(255,255,255,.03)" stroke="rgba(251,191,36,.1)"/>
+            <text x="360" y="296" text-anchor="middle" fill="#fb7185" font-family="Inter,sans-serif" font-size="12" font-weight="600">Domain Controller (odisee.local)</text>
+            <text x="360" y="316" text-anchor="middle" fill="rgba(245,245,247,.6)" font-family="Inter,sans-serif" font-size="10">Active Directory + DNS + iSCSI Target (VMFS 6)</text>
+            <line x1="310" y1="70" x2="110" y2="117" stroke="rgba(0,212,255,.4)" stroke-width="1.5"/>
+            <line x1="410" y1="70" x2="620" y2="117" stroke="rgba(123,97,255,.4)" stroke-width="1.5"/>
+            <line x1="360" y1="70" x2="360" y2="117" stroke="rgba(251,191,36,.4)" stroke-width="1.5"/>
+            <line x1="200" y1="175" x2="257" y2="175" stroke="#00d4ff" stroke-width="2" stroke-dasharray="6 3"/>
+            <line x1="473" y1="175" x2="527" y2="175" stroke="#7b61ff" stroke-width="2" stroke-dasharray="6 3"/>
+            <text x="365" y="255" text-anchor="middle" fill="rgba(245,245,247,.35)" font-size="9" font-family="JetBrains Mono,monospace">iSCSI shared storage</text>
+            <line x1="360" y1="230" x2="360" y2="267" stroke="rgba(251,191,36,.3)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="project-visual tilt-card">
+      <div class="project-visual-header">
+        <div class="terminal-dot" style="background:#ff5f57;width:8px;height:8px"></div>
+        <div class="terminal-dot" style="background:#febc2e;width:8px;height:8px"></div>
+        <div class="terminal-dot" style="background:#28c840;width:8px;height:8px"></div>
+        <span>features.json</span>
+      </div>
+      <div class="project-visual-body">
+        <div class="feature-list stagger" data-stagger>
+          <div class="feature-item reveal-child">
+            <div class="feature-dot">&#128187;</div>
+            <div>
+              <h4 data-i18n="vm_f1_t">Nested Virtualization</h4>
+              <p data-i18n="vm_f1_d">Two ESXi servers deployed in VMware Workstation with VT-x/EPT passthrough enabled.</p>
+            </div>
+          </div>
+          <div class="feature-item reveal-child">
+            <div class="feature-dot">&#128640;</div>
+            <div>
+              <h4 data-i18n="vm_f2_t">vMotion Live Migration</h4>
+              <p data-i18n="vm_f2_d">Live VM migration between ESXi USA and ESXi Brussels without interruption.</p>
+            </div>
+          </div>
+          <div class="feature-item reveal-child">
+            <div class="feature-dot">&#128190;</div>
+            <div>
+              <h4 data-i18n="vm_f3_t">Shared iSCSI storage</h4>
+              <p data-i18n="vm_f3_d">VMFS 6 datastore shared via an iSCSI target hosted on the Domain Controller.</p>
+            </div>
+          </div>
+          <div class="feature-item reveal-child">
+            <div class="feature-dot">&#128373;</div>
+            <div>
+              <h4 data-i18n="vm_f4_t">Active Directory + DNS</h4>
+              <p data-i18n="vm_f4_d">odisee.local domain with complete DNS resolution for all components.</p>
+            </div>
+          </div>
+          <div class="feature-item reveal-child">
+            <div class="feature-dot">&#127891;</div>
+            <div>
+              <h4 data-i18n="vm_f5_t">3-chapter documentation</h4>
+              <p data-i18n="vm_f5_d">Comprehensive documentation covering Installation, Configuration and Windows VM deployment. Step-by-step guides with screenshots and explanations.</p>
+            </div>
+          </div>
+          <div class="feature-item reveal-child">
+            <div class="feature-dot">&#128218;</div>
+            <div>
+              <h4 data-i18n="vm_f6_t">Technical presentations</h4>
+              <p data-i18n="vm_f6_d">Created and delivered presentations on vSphere fundamentals, vCenter architecture and vMotion live migration technology to classmates.</p>
+            </div>
+          </div>
+        </div>
+        <div class="project-highlight" data-i18n="vm_highlight"><strong>Key learning:</strong> Enterprise virtualization, datacenter architecture, networking (DNS, iSCSI, vMotion kernel), Windows Server administration and infrastructure documentation.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section class="section section-border" id="skills">
+  <div class="section-header reveal">
+    <span class="section-tag" data-i18n="section_skills_label">Technical skills</span>
+    <h2 class="section-title" data-i18n="section_skills_title">My tech stack</h2>
+    <p class="section-desc" data-i18n="section_skills_desc">Skills acquired through my education and personal projects.</p>
+  </div>
+  <div class="skills-container stagger reveal" data-stagger>
+    <div class="skill-block reveal-child">
+      <div class="skill-block-title"><span class="skill-icon">&#127760;</span> <span data-i18n="sk_front_t">Frontend</span></div>
+      <div class="skill-tags">
+        <span class="skill-tag">HTML5</span><span class="skill-tag">CSS3</span><span class="skill-tag">JavaScript</span><span class="skill-tag">React</span><span class="skill-tag">Vite</span><span class="skill-tag">Responsive Design</span>
+      </div>
+    </div>
+    <div class="skill-block reveal-child">
+      <div class="skill-block-title"><span class="skill-icon">&#9881;</span> <span data-i18n="sk_back_t">Backend</span></div>
+      <div class="skill-tags">
+        <span class="skill-tag">Node.js</span><span class="skill-tag">Express.js</span><span class="skill-tag">REST API</span><span class="skill-tag">Middleware</span><span class="skill-tag">Axios</span>
+      </div>
+    </div>
+    <div class="skill-block reveal-child">
+      <div class="skill-block-title"><span class="skill-icon">&#128451;</span> <span data-i18n="sk_db_t">Databases</span></div>
+      <div class="skill-tags">
+        <span class="skill-tag">MySQL</span><span class="skill-tag">SQL</span><span class="skill-tag">phpMyAdmin</span><span class="skill-tag">Data Modeling</span>
+      </div>
+    </div>
+    <div class="skill-block reveal-child">
+      <div class="skill-block-title"><span class="skill-icon">&#128051;</span> <span data-i18n="sk_devops_t">DevOps & Infra</span></div>
+      <div class="skill-tags">
+        <span class="skill-tag">Docker</span><span class="skill-tag">Docker Compose</span><span class="skill-tag">VMware ESXi</span><span class="skill-tag">vCenter</span><span class="skill-tag">Active Directory</span><span class="skill-tag">DNS</span>
+      </div>
+    </div>
+    <div class="skill-block reveal-child">
+      <div class="skill-block-title"><span class="skill-icon">&#129302;</span> <span data-i18n="sk_ai_t">AI & API</span></div>
+      <div class="skill-tags">
+        <span class="skill-tag">LLM Integration</span><span class="skill-tag">Groq API</span><span class="skill-tag">Prompt Engineering</span><span class="skill-tag">JSON Mode</span>
+      </div>
+    </div>
+    <div class="skill-block reveal-child">
+      <div class="skill-block-title"><span class="skill-icon">&#128737;</span> <span data-i18n="sk_cyber_t">Cybersecurity</span></div>
+      <div class="skill-tags">
+        <span class="skill-tag">Network Security</span><span class="skill-tag">Authentication</span><span class="skill-tag">Bearer Tokens</span><span class="skill-tag">Firewall</span><span class="skill-tag">Risk Analysis</span>
+      </div>
+    </div>
+    <div class="skill-block reveal-child">
+      <div class="skill-block-title"><span class="skill-icon">&#128161;</span> <span data-i18n="sk_consult_t">Digital Consulting</span></div>
+      <div class="skill-tags">
+        <span class="skill-tag">IT Strategy</span><span class="skill-tag">Use Cases</span><span class="skill-tag">Business Analysis</span><span class="skill-tag">UX Design</span><span class="skill-tag">Project Management</span>
+      </div>
+    </div>
+    <div class="skill-block reveal-child">
+      <div class="skill-block-title"><span class="skill-icon">&#128172;</span> <span data-i18n="sk_lang_t">Languages</span></div>
+      <div class="skill-tags">
+        <span class="skill-tag">Français</span><span class="skill-tag">Nederlands</span><span class="skill-tag">English</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section section-border" id="about">
+  <div class="section-header reveal">
+    <span class="section-tag" data-i18n="section_about_label">About</span>
+    <h2 class="section-title" data-i18n="section_about_title">My journey</h2>
+  </div>
+  <div class="about-layout reveal">
+    <div class="about-card tilt-card">
+      <h3 data-i18n="about_edu_title">Education</h3>
+      <div class="info-row">
+        <span class="info-label" data-i18n="about_school">School</span>
+        <span class="info-value">Odisee Hogeschool, Brussels</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label" data-i18n="about_program">Program</span>
+        <span class="info-value" data-i18n="about_program_v">Applied Computer Science</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label" data-i18n="about_year">Year</span>
+        <span class="info-value" data-i18n="about_year_v">3rd year (2026-2027)</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label" data-i18n="about_stage">Internship</span>
+        <span class="info-value" data-i18n="about_stage_v">February - May 2027</span>
+      </div>
+      <div class="keuze-row">
+        <span class="keuze-pill kp-dc" data-i18n="keuze_dc">Digital Consultant</span>
+        <span class="keuze-pill kp-sa" data-i18n="keuze_sa">System Administrator</span>
+        <span class="keuze-pill kp-cy" data-i18n="keuze_cy">Cybersecurity</span>
+      </div>
+    </div>
+    <div>
+      <p class="about-profile" data-i18n="about_profile_text">Trilingual computer science student, passionate about full-stack web development, systems infrastructure and emerging technologies like AI. Specialized in Digital Consulting, System Administration and Cybersecurity. Looking for a 3-month internship (February-May 2027) where I can apply my skills and learn in a professional environment.</p>
+      <p class="about-profile" style="margin-top:16px" data-i18n="about_profile_text2">Based in Brussels, I combine technical skills with a consulting mindset. I enjoy building complete applications from backend to frontend, setting up infrastructure, and exploring how AI can enhance real-world workflows. My trilingual background (French, Dutch, English) allows me to collaborate effectively in Belgium's multicultural environment.</p>
+      <div class="about-interests">
+        <h4 data-i18n="about_interests_title">What drives me</h4>
+        <div class="interest-grid">
+          <div class="interest-item" data-i18n="interest_1">Full-stack development</div>
+          <div class="interest-item" data-i18n="interest_2">AI & LLM integration</div>
+          <div class="interest-item" data-i18n="interest_3">Cloud & DevOps</div>
+          <div class="interest-item" data-i18n="interest_4">Cybersecurity</div>
+          <div class="interest-item" data-i18n="interest_5">System architecture</div>
+          <div class="interest-item" data-i18n="interest_6">Problem solving</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section section-border" id="contact">
+  <div class="contact-grid">
+    <div class="contact-left reveal">
+      <span class="section-tag" data-i18n="section_contact_label">Contact</span>
+      <h2 class="section-title" data-i18n="section_contact_title">Get in touch</h2>
+      <p class="section-desc" data-i18n="section_contact_desc">Feel free to reach out to discuss an internship opportunity or collaboration.</p>
+    </div>
+    <div class="contact-links stagger reveal" data-stagger>
+      <a class="contact-link reveal-child" href="mailto:rbenalyech@gmail.com">
+        <div class="link-icon">&#9993;</div>
+        <div>
+          <span class="link-label">Email</span>
+          rbenalyech@gmail.com
+        </div>
+      </a>
+      <a class="contact-link reveal-child" href="https://www.linkedin.com/in/riyad-benalyech-155ba5369/" target="_blank">
+        <div class="link-icon">&#128188;</div>
+        <div>
+          <span class="link-label">LinkedIn</span>
+          Riyad Benalyech
+        </div>
+      </a>
+      <a class="contact-link reveal-child" href="https://github.com/rbenalyech" target="_blank">
+        <div class="link-icon">&#128187;</div>
+        <div>
+          <span class="link-label">GitHub</span>
+          rbenalyech
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <span data-i18n="footer">Portfolio - Odisee Hogeschool - 2026</span>
+</footer>
+
+<script>
+const T = {
+fr: {
+  nav_projects:"Projets",nav_skills:"Compétences",nav_about:"À propos",nav_contact:"Contact",
+  hero_badge:"Recherche de stage - Fév-Mai 2027",
+  hero_title_1:"Étudiant en ",hero_title_2:"Informatique",
+  hero_sub:"3e année en Informatique Appliquée à Odisee, haute école à Bruxelles. Spécialisé en Digital Consulting, System Administration et Cybersécurité.",
+  hero_cta:"Découvrir mes projets",hero_contact_btn:"Me contacter",
+  section_projects_label:"Projets académiques",section_projects_title:"Ce que j'ai construit",
+  section_projects_desc:"Trois projets réalisés durant ma deuxième année à Odisee, couvrant le développement full-stack, la fintech et l'infrastructure système.",
+  mh_tagline:"Simulateur d'entretien d'embauche propulsé par IA",
+  mh_desc:"Application web complète permettant aux candidats de s'entraîner à des entretiens d'embauche avec un recruteur IA. L'utilisateur configure l'entreprise, le poste et la langue, puis échange en temps réel avec un avatar IA qui pose des questions adaptées. À la fin, un scoring détaillé évalue la communication, l'expertise, la motivation et la gestion du stress. Construit avec Node.js et Express, propulsé par Groq API avec le modèle LLaMA 3.3 70B. Endpoints /api/chat, /api/score et /api/status avec scoring JSON sur 4 axes, notes sur 100 avec feedback personnalisé. API Groq gratuite - pas de carte de crédit nécessaire.",
+  mh_f1_t:"IA conversationnelle",mh_f1_d:"Intégration de LLaMA 3.3 via Groq pour des réponses contextuelles et naturelles en français, néerlandais et anglais.",
+  mh_f2_t:"Scoring automatisé",mh_f2_d:"Scoring JSON sur 4 axes - communication, expertise, motivation, gestion du stress - avec notes sur 100 et feedback personnalisé.",
+  mh_f3_t:"Interface vidéo",mh_f3_d:"Simulation d'appel vidéo avec avatar animé, chronomètre, indicateurs visuels et barre de progression.",
+  mh_f4_t:"Trilingue",mh_f4_d:"Interface et entretiens disponibles en français, néerlandais et anglais avec changement dynamique. API Groq gratuite - pas de carte de crédit nécessaire.",
+  mh_arch_title:"Architecture du système",
+  btn_details:"Voir l'architecture",
+  pf_tagline:"Plateforme bancaire de traitement de paiements",
+  pf_desc:"Application bancaire full-stack simulant le traitement complet des paiements interbancaires. Setup Docker Compose complet avec app Node.js, MySQL 8.0 et frontend React (Vite). Pages : Dashboard, Accounts, NewPayment, OutgoingPayments, IncomingPayments, Acknowledgements et EventLog. Backend avec pattern Repository et couche services. Authentification Bearer token. Connecté à la clearing bank centrale via le réseau Docker externe (pingfin_net) avec health checks sur MySQL.",
+  pf_f1_t:"Pipeline de paiement",pf_f1_d:"Flux complet OB - CB - BB avec validation, clearing et settlement entre banques. Backend pattern Repository avec couche services.",
+  pf_f2_t:"Dashboard temps réel",pf_f2_d:"KPIs, pipeline visuel, top balances et transactions récentes. Composants : KPICard, DataTable, StatusPill, POTimeline, Modal, Pagination, CodeBadge.",
+  pf_f3_t:"Docker Compose",pf_f3_d:"Déploiement conteneurisé avec Node.js, MySQL 8.0 et React (Vite). Connecté à la clearing bank centrale via pingfin_net avec health checks.",
+  pf_f4_t:"Authentification",pf_f4_d:"Authentification Bearer token avec clé secrète. Communication clearing bank pour les règlements interbancaires.",
+  vm_tagline:"Infrastructure de virtualisation avec vMotion",
+  vm_desc:"Projet d'infrastructure complète en 3 chapitres : Installation, Configuration et VM Windows sur ESXi. Mise en place d'un environnement VMware vSphere avec deux serveurs ESXi en virtualisation imbriquée (VMware Workstation hébergeant ESXi), un vCenter Server, un domaine Active Directory (odisee.local), et du stockage partagé iSCSI. Objectif final : réaliser un vMotion - migration à chaud entre ESXi USA et ESXi Brussels. Présentations sur vSphere, vCenter et vMotion incluses.",
+  vm_f1_t:"Nested Virtualization",vm_f1_d:"Deux serveurs ESXi déployés dans VMware Workstation avec passthrough VT-x/EPT activé.",
+  vm_f2_t:"vMotion Live Migration",vm_f2_d:"Migration à chaud d'une VM entre ESXi USA et ESXi Brussels sans interruption.",
+  vm_f3_t:"Stockage partagé iSCSI",vm_f3_d:"Datastore VMFS 6 partagé via un target iSCSI hébergé sur le Domain Controller.",
+  vm_f4_t:"Active Directory + DNS",vm_f4_d:"Domaine odisee.local avec résolution DNS complète pour tous les composants.",
+  section_skills_label:"Compétences techniques",section_skills_title:"Mon stack technique",
+  section_skills_desc:"Compétences acquises au cours de ma formation et de mes projets personnels.",
+  sk_front_t:"Frontend",sk_back_t:"Backend",sk_db_t:"Bases de données",sk_devops_t:"DevOps & Infra",sk_ai_t:"IA & API",sk_cyber_t:"Cybersécurité",sk_consult_t:"Digital Consulting",sk_lang_t:"Langues",
+  section_about_label:"À propos",section_about_title:"Mon parcours",
+  about_edu_title:"Formation",about_school:"École",about_program:"Programme",about_program_v:"Informatique Appliquée",
+  about_year:"Année",about_year_v:"3e année (2026-2027)",about_stage:"Stage",about_stage_v:"Février - Mai 2027",
+  about_keuze:"Spécialisations (keuzetrajecten)",keuze_dc:"Digital Consultant",keuze_sa:"System Administrator",keuze_cy:"Cybersécurité",
+  about_profile_title:"Profil",about_profile_text:"Étudiant trilingue en informatique, passionné par le développement web full-stack, l'infrastructure système et les nouvelles technologies comme l'IA. Spécialisé en Digital Consulting, System Administration et Cybersécurité. Je recherche un stage de 3 mois (février-mai 2027) où je pourrai mettre en pratique mes compétences et apprendre dans un environnement professionnel.",
+  stat_projects:"Projets réalisés",stat_langs:"Langues parlées",stat_specs:"Spécialisations",stat_tech:"Technologies",
+  mh_f5_t:"Sessions configurables",mh_f5_d:"L'utilisateur choisit le nom de l'entreprise, le poste, la langue et la difficulté avant de commencer. L'IA adapte toutes les questions au contexte spécifique.",
+  mh_f6_t:"Streaming temps réel",mh_f6_d:"Réponses IA instantanées grâce au moteur d'inférence ultra-rapide de Groq. Latence inférieure à la seconde pour un flux de conversation naturel.",
+  mh_highlight:"<strong>Apprentissage clé :</strong> Intégration d'API, prompt engineering pour des sorties JSON structurées, communication client-serveur en temps réel, et construction d'un produit complet from scratch sans framework.",
+  pf_arch_title:"Architecture du système",
+  pf_f5_t:"7 pages complètes",pf_f5_d:"Dashboard, Accounts, NewPayment, OutgoingPayments, IncomingPayments, Acknowledgements et EventLog. Chacune avec des composants UI dédiés et gestion d'état.",
+  pf_f6_t:"Composants UI réutilisables",pf_f6_d:"Bibliothèque de composants : KPICard, DataTable, StatusPill, POTimeline, Modal, Pagination et CodeBadge. Conçus pour la cohérence sur toutes les pages.",
+  pf_highlight:"<strong>Apprentissage clé :</strong> Architecture full-stack avec microservices, networking Docker, conception de base de données, architecture de composants React et compréhension des flux de paiement interbancaires (type SEPA).",
+  vm_arch_title:"Topologie de l'infrastructure",
+  vm_f5_t:"Documentation en 3 chapitres",vm_f5_d:"Documentation complète couvrant l'Installation, la Configuration et le déploiement de VM Windows. Guides pas-à-pas avec captures d'écran et explications.",
+  vm_f6_t:"Présentations techniques",vm_f6_d:"Création et présentation de supports sur les fondamentaux vSphere, l'architecture vCenter et la technologie de migration à chaud vMotion devant les camarades de classe.",
+  vm_highlight:"<strong>Apprentissage clé :</strong> Virtualisation d'entreprise, architecture datacenter, réseaux (DNS, iSCSI, kernel vMotion), administration Windows Server et documentation d'infrastructure.",
+  about_profile_text2:"Basé à Bruxelles, je combine compétences techniques et esprit de consultant. J'aime construire des applications complètes du backend au frontend, mettre en place des infrastructures et explorer comment l'IA peut améliorer les workflows. Mon parcours trilingue (français, néerlandais, anglais) me permet de collaborer efficacement dans l'environnement multiculturel belge.",
+  about_interests_title:"Ce qui me motive",
+  interest_1:"Développement full-stack",interest_2:"IA & intégration LLM",interest_3:"Cloud & DevOps",interest_4:"Cybersécurité",interest_5:"Architecture système",interest_6:"Résolution de problèmes",
+  section_contact_label:"Contact",section_contact_title:"Prenons contact",
+  section_contact_desc:"N'hésitez pas à me contacter pour discuter d'une opportunité de stage ou de collaboration.",
+  footer:"Portfolio - Odisee Hogeschool - 2026"
+},
+nl: {
+  nav_projects:"Projecten",nav_skills:"Vaardigheden",nav_about:"Over mij",nav_contact:"Contact",
+  hero_badge:"Op zoek naar stage - Feb-Mei 2027",
+  hero_title_1:"Student ",hero_title_2:"Informatica",
+  hero_sub:"3e jaar Toegepaste Informatica aan Odisee hogeschool in Brussel. Gespecialiseerd in Digital Consulting, System Administration en Cybersecurity.",
+  hero_cta:"Ontdek mijn projecten",hero_contact_btn:"Neem contact op",
+  section_projects_label:"Academische projecten",section_projects_title:"Wat ik gebouwd heb",
+  section_projects_desc:"Drie projecten uitgevoerd tijdens mijn tweede jaar aan Odisee, varierend van full-stack ontwikkeling tot fintech en systeeminfrastructuur.",
+  mh_tagline:"AI-aangedreven sollicitatiesimulator",
+  mh_desc:"Volledige webapplicatie waarmee kandidaten sollicitatiegesprekken kunnen oefenen met een AI-recruiter. De gebruiker configureert het bedrijf, de functie en de taal, en communiceert vervolgens in real-time met een AI-avatar die aangepaste vragen stelt. Aan het einde evalueert een gedetailleerde score de communicatie, expertise, motivatie en stressbestendigheid. Gebouwd met Node.js en Express, aangedreven door Groq API met LLaMA 3.3 70B model. Endpoints /api/chat, /api/score en /api/status met JSON mode scoring op 4 assen, scores op 100 met gepersonaliseerde feedback. Gratis Groq API - geen creditcard nodig.",
+  mh_f1_t:"AI-conversatie",mh_f1_d:"Integratie van LLaMA 3.3 via Groq voor contextuele en natuurlijke antwoorden in het Frans, Nederlands en Engels.",
+  mh_f2_t:"Automatische scoring",mh_f2_d:"JSON mode scoring op 4 assen - communicatie, expertise, motivatie, stressbestendigheid - met scores op 100 en gepersonaliseerde feedback.",
+  mh_f3_t:"Video-interface",mh_f3_d:"Simulatie van een videogesprek met geanimeerde avatar, chronometer, visuele indicatoren en voortgangsbalk.",
+  mh_f4_t:"Drietalig",mh_f4_d:"Interface en gesprekken beschikbaar in het Frans, Nederlands en Engels met dynamische wisseling. Gratis Groq API - geen creditcard nodig.",
+  mh_arch_title:"Systeemarchitectuur",
+  btn_details:"Architectuur bekijken",
+  pf_tagline:"Bancair platform voor betalingsverwerking",
+  pf_desc:"Full-stack bankapplicatie die de volledige verwerking van interbancaire betalingen simuleert. Volledige Docker Compose setup met Node.js app, MySQL 8.0 en React frontend (Vite). Pagina's: Dashboard, Accounts, NewPayment, OutgoingPayments, IncomingPayments, Acknowledgements en EventLog. Backend met Repository pattern en services laag. Bearer token authenticatie. Verbonden met centrale clearingbank via extern Docker netwerk (pingfin_net) met health checks op MySQL.",
+  pf_f1_t:"Betalingspipeline",pf_f1_d:"Volledige OB - CB - BB stroom met validatie, clearing en settlement tussen banken. Backend Repository pattern met services laag.",
+  pf_f2_t:"Realtime dashboard",pf_f2_d:"KPI's, visuele pipeline, topbalansen en recente transacties. Componenten: KPICard, DataTable, StatusPill, POTimeline, Modal, Pagination, CodeBadge.",
+  pf_f3_t:"Docker Compose",pf_f3_d:"Gecontaineriseerde deployment met Node.js, MySQL 8.0 en React (Vite). Verbonden met centrale clearingbank via pingfin_net met health checks.",
+  pf_f4_t:"Authenticatie",pf_f4_d:"Bearer token authenticatie met geheime sleutel. Clearingbank communicatie voor interbancaire afwikkelingen.",
+  vm_tagline:"Virtualisatie-infrastructuur met vMotion",
+  vm_desc:"Volledig infrastructuurproject in 3 hoofdstukken: Installatie, Configuratie en Windows VM op ESXi. Opzetten van een VMware vSphere-omgeving met twee ESXi-servers via nested virtualization (VMware Workstation die ESXi host), een vCenter Server, Active Directory domein (odisee.local) en gedeelde iSCSI-opslag. Einddoel: vMotion uitvoeren - live migratie tussen ESXi USA en ESXi Brussels. Presentaties over vSphere, vCenter en vMotion inbegrepen.",
+  vm_f1_t:"Nested Virtualization",vm_f1_d:"Twee ESXi-servers geïmplementeerd in VMware Workstation met VT-x/EPT passthrough ingeschakeld.",
+  vm_f2_t:"vMotion Live Migration",vm_f2_d:"Live migratie van een VM tussen ESXi USA en ESXi Brussels zonder onderbreking.",
+  vm_f3_t:"Gedeelde iSCSI-opslag",vm_f3_d:"VMFS 6 datastore gedeeld via een iSCSI-target gehost op de Domain Controller.",
+  vm_f4_t:"Active Directory + DNS",vm_f4_d:"Domein odisee.local met volledige DNS-resolutie voor alle componenten.",
+  section_skills_label:"Technische vaardigheden",section_skills_title:"Mijn technische stack",
+  section_skills_desc:"Vaardigheden opgedaan tijdens mijn opleiding en persoonlijke projecten.",
+  sk_front_t:"Frontend",sk_back_t:"Backend",sk_db_t:"Databases",sk_devops_t:"DevOps & Infra",sk_ai_t:"AI & API",sk_cyber_t:"Cybersecurity",sk_consult_t:"Digital Consulting",sk_lang_t:"Talen",
+  section_about_label:"Over mij",section_about_title:"Mijn traject",
+  about_edu_title:"Opleiding",about_school:"School",about_program:"Programma",about_program_v:"Toegepaste Informatica",
+  about_year:"Jaar",about_year_v:"3e jaar (2026-2027)",about_stage:"Stage",about_stage_v:"Februari - Mei 2027",
+  about_keuze:"Specialisaties (keuzetrajecten)",keuze_dc:"Digital Consultant",keuze_sa:"System Administrator",keuze_cy:"Cybersecurity",
+  about_profile_title:"Profiel",about_profile_text:"Drietalige informatica-student, gepassioneerd door full-stack webontwikkeling, systeeminfrastructuur en nieuwe technologieën zoals AI. Gespecialiseerd in Digital Consulting, System Administration en Cybersecurity. Ik zoek een stage van 3 maanden (februari-mei 2027) waar ik mijn vaardigheden in de praktijk kan brengen en kan leren in een professionele omgeving.",
+  stat_projects:"Projecten gebouwd",stat_langs:"Talen gesproken",stat_specs:"Specialisaties",stat_tech:"Technologieën",
+  mh_f5_t:"Configureerbare sessies",mh_f5_d:"De gebruiker kiest bedrijfsnaam, functie, taal en moeilijkheidsgraad voor de start. De AI past alle vragen aan de specifieke context aan.",
+  mh_f6_t:"Realtime streaming",mh_f6_d:"Directe AI-antwoorden dankzij de ultrasnelle inferentie-engine van Groq. Latentie onder de seconde voor een natuurlijke gespreksstroom.",
+  mh_highlight:"<strong>Belangrijkste leerervaring:</strong> API-integratie, prompt engineering voor gestructureerde JSON-outputs, realtime client-server communicatie en een compleet product bouwen from scratch zonder framework.",
+  pf_arch_title:"Systeemarchitectuur",
+  pf_f5_t:"7 volledige pagina's",pf_f5_d:"Dashboard, Accounts, NewPayment, OutgoingPayments, IncomingPayments, Acknowledgements en EventLog. Elk met eigen UI-componenten en state management.",
+  pf_f6_t:"Herbruikbare UI-componenten",pf_f6_d:"Componentenbibliotheek: KPICard, DataTable, StatusPill, POTimeline, Modal, Pagination en CodeBadge. Ontworpen voor consistentie op alle pagina's.",
+  pf_highlight:"<strong>Belangrijkste leerervaring:</strong> Full-stack architectuur met microservices, Docker networking, databaseontwerp, React componentarchitectuur en begrip van interbancaire betalingsstromen (SEPA-achtig).",
+  vm_arch_title:"Infrastructuurtopologie",
+  vm_f5_t:"Documentatie in 3 hoofdstukken",vm_f5_d:"Uitgebreide documentatie over Installatie, Configuratie en Windows VM-deployment. Stap-voor-stap handleidingen met screenshots en uitleg.",
+  vm_f6_t:"Technische presentaties",vm_f6_d:"Presentaties gemaakt en gegeven over vSphere-basisprincipes, vCenter-architectuur en vMotion live migratie-technologie aan medestudenten.",
+  vm_highlight:"<strong>Belangrijkste leerervaring:</strong> Enterprise virtualisatie, datacenterarchitectuur, netwerken (DNS, iSCSI, vMotion-kernel), Windows Server-beheer en infrastructuurdocumentatie.",
+  about_profile_text2:"Gevestigd in Brussel combineer ik technische vaardigheden met een consultancy-mindset. Ik bouw graag complete applicaties van backend tot frontend, richt infrastructuur in en onderzoek hoe AI echte workflows kan verbeteren. Mijn drietalige achtergrond (Frans, Nederlands, Engels) stelt me in staat effectief samen te werken in de multiculturele Belgische omgeving.",
+  about_interests_title:"Wat mij drijft",
+  interest_1:"Full-stack ontwikkeling",interest_2:"AI & LLM-integratie",interest_3:"Cloud & DevOps",interest_4:"Cybersecurity",interest_5:"Systeemarchitectuur",interest_6:"Probleemoplossing",
+  section_contact_label:"Contact",section_contact_title:"Neem contact op",
+  section_contact_desc:"Aarzel niet om contact met mij op te nemen om een stagemogelijkheid of samenwerking te bespreken.",
+  footer:"Portfolio - Odisee Hogeschool - 2026"
+},
+en: {
+  nav_projects:"Projects",nav_skills:"Skills",nav_about:"About",nav_contact:"Contact",
+  hero_badge:"Looking for internship - Feb-May 2027",
+  hero_title_1:"Computer Science ",hero_title_2:"Student",
+  hero_sub:"3rd year Applied Computer Science at Odisee University of Applied Sciences, Brussels. Specialized in Digital Consulting, System Administration and Cybersecurity.",
+  hero_cta:"Explore my projects",hero_contact_btn:"Get in touch",
+  section_projects_label:"Academic projects",section_projects_title:"What I've built",
+  section_projects_desc:"Three projects completed during my second year at Odisee, covering full-stack development, fintech and systems infrastructure.",
+  mh_tagline:"AI-powered job interview simulator",
+  mh_desc:"Full web application enabling candidates to practice job interviews with an AI recruiter. The user configures the company, position and language, then exchanges in real-time with an AI avatar asking tailored questions. At the end, a detailed scoring evaluates communication, expertise, motivation and stress management. Built with Node.js and Express, powered by Groq API with LLaMA 3.3 70B model. Features /api/chat, /api/score and /api/status endpoints with JSON mode scoring on 4 axes, all scores out of 100 with personalized feedback. Free Groq API - no credit card needed.",
+  mh_f1_t:"Conversational AI",mh_f1_d:"LLaMA 3.3 integration via Groq for contextual and natural responses in French, Dutch and English.",
+  mh_f2_t:"Automated scoring",mh_f2_d:"JSON mode scoring on 4 axes - communication, expertise, motivation, stress management - with scores out of 100 and personalized feedback.",
+  mh_f3_t:"Video interface",mh_f3_d:"Video call simulation with animated avatar, timer, visual indicators and progress bar.",
+  mh_f4_t:"Trilingual",mh_f4_d:"Interface and interviews available in French, Dutch and English with dynamic switching. Free Groq API - no credit card needed.",
+  mh_arch_title:"System architecture",
+  btn_details:"View architecture",
+  pf_tagline:"Banking platform for payment processing",
+  pf_desc:"Full-stack banking application simulating complete interbank payment processing. Full Docker Compose setup with Node.js app, MySQL 8.0 and React frontend (Vite). Features Dashboard, Accounts, NewPayment, OutgoingPayments, IncomingPayments, Acknowledgements and EventLog pages. Backend uses Repository pattern with services layer and Bearer token authentication. Connected to central clearing bank via external Docker network (pingfin_net) with health checks on MySQL.",
+  pf_f1_t:"Payment pipeline",pf_f1_d:"Complete OB - CB - BB flow with validation, clearing and settlement between banks. Repository pattern backend with services layer.",
+  pf_f2_t:"Real-time dashboard",pf_f2_d:"KPIs, visual pipeline, top balances and recent transactions. Components: KPICard, DataTable, StatusPill, POTimeline, Modal, Pagination, CodeBadge.",
+  pf_f3_t:"Docker Compose",pf_f3_d:"Containerized deployment with Node.js, MySQL 8.0 and React (Vite). Connected to central clearing bank via pingfin_net with health checks.",
+  pf_f4_t:"Authentication",pf_f4_d:"Bearer token authentication with secret key. Clearing bank communication for interbank settlements.",
+  vm_tagline:"Virtualization infrastructure with vMotion",
+  vm_desc:"Complete infrastructure project across 3 chapters: Installation, Configuration and Windows VM on ESXi. Set up a VMware vSphere environment with two ESXi servers using nested virtualization (VMware Workstation hosting ESXi), a vCenter Server, Active Directory domain (odisee.local), and shared iSCSI storage. Final goal: performing vMotion - live migration between ESXi USA and ESXi Brussels. Included presentations on vSphere, vCenter and vMotion.",
+  vm_f1_t:"Nested Virtualization",vm_f1_d:"Two ESXi servers deployed in VMware Workstation with VT-x/EPT passthrough enabled.",
+  vm_f2_t:"vMotion Live Migration",vm_f2_d:"Live VM migration between ESXi USA and ESXi Brussels without interruption.",
+  vm_f3_t:"Shared iSCSI storage",vm_f3_d:"VMFS 6 datastore shared via an iSCSI target hosted on the Domain Controller.",
+  vm_f4_t:"Active Directory + DNS",vm_f4_d:"odisee.local domain with complete DNS resolution for all components.",
+  section_skills_label:"Technical skills",section_skills_title:"My tech stack",
+  section_skills_desc:"Skills acquired through my education and personal projects.",
+  sk_front_t:"Frontend",sk_back_t:"Backend",sk_db_t:"Databases",sk_devops_t:"DevOps & Infra",sk_ai_t:"AI & API",sk_cyber_t:"Cybersecurity",sk_consult_t:"Digital Consulting",sk_lang_t:"Languages",
+  section_about_label:"About",section_about_title:"My journey",
+  about_edu_title:"Education",about_school:"School",about_program:"Program",about_program_v:"Applied Computer Science",
+  about_year:"Year",about_year_v:"3rd year (2026-2027)",about_stage:"Internship",about_stage_v:"February - May 2027",
+  about_keuze:"Specializations (keuzetrajecten)",keuze_dc:"Digital Consultant",keuze_sa:"System Administrator",keuze_cy:"Cybersecurity",
+  about_profile_title:"Profile",about_profile_text:"Trilingual computer science student, passionate about full-stack web development, systems infrastructure and emerging technologies like AI. Specialized in Digital Consulting, System Administration and Cybersecurity. Looking for a 3-month internship (February-May 2027) where I can apply my skills and learn in a professional environment.",
+  stat_projects:"Projects built",stat_langs:"Languages spoken",stat_specs:"Specializations",stat_tech:"Technologies",
+  mh_f5_t:"Configurable sessions",mh_f5_d:"User chooses company name, job position, interview language and difficulty before starting. The AI adapts all questions to the specific context.",
+  mh_f6_t:"Real-time streaming",mh_f6_d:"Instant AI responses powered by Groq's ultra-fast inference engine. Sub-second latency for natural conversation flow.",
+  mh_highlight:"<strong>Key learning:</strong> API integration, prompt engineering for structured JSON outputs, real-time client-server communication, and building a complete product from scratch with no framework.",
+  pf_arch_title:"System architecture",
+  pf_f5_t:"7 full pages",pf_f5_d:"Dashboard, Accounts, NewPayment, OutgoingPayments, IncomingPayments, Acknowledgements and EventLog. Each with dedicated UI components and state management.",
+  pf_f6_t:"Reusable UI components",pf_f6_d:"Custom component library: KPICard, DataTable, StatusPill, POTimeline, Modal, Pagination and CodeBadge. Designed for consistency across all pages.",
+  pf_highlight:"<strong>Key learning:</strong> Full-stack architecture with microservices, Docker networking, database design, React component architecture and understanding interbank payment flows (SEPA-like).",
+  vm_arch_title:"Infrastructure topology",
+  vm_f5_t:"3-chapter documentation",vm_f5_d:"Comprehensive documentation covering Installation, Configuration and Windows VM deployment. Step-by-step guides with screenshots and explanations.",
+  vm_f6_t:"Technical presentations",vm_f6_d:"Created and delivered presentations on vSphere fundamentals, vCenter architecture and vMotion live migration technology to classmates.",
+  vm_highlight:"<strong>Key learning:</strong> Enterprise virtualization, datacenter architecture, networking (DNS, iSCSI, vMotion kernel), Windows Server administration and infrastructure documentation.",
+  about_profile_text2:"Based in Brussels, I combine technical skills with a consulting mindset. I enjoy building complete applications from backend to frontend, setting up infrastructure, and exploring how AI can enhance real-world workflows. My trilingual background (French, Dutch, English) allows me to collaborate effectively in Belgium's multicultural environment.",
+  about_interests_title:"What drives me",
+  interest_1:"Full-stack development",interest_2:"AI & LLM integration",interest_3:"Cloud & DevOps",interest_4:"Cybersecurity",interest_5:"System architecture",interest_6:"Problem solving",
+  section_contact_label:"Contact",section_contact_title:"Get in touch",
+  section_contact_desc:"Feel free to reach out to discuss an internship opportunity or collaboration.",
+  footer:"Portfolio - Odisee Hogeschool - 2026"
+}
+};
+
+let currentLang = 'en';
+
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.textContent.trim() === lang.toUpperCase()));
+  const htmlKeys = ['mh_highlight','pf_highlight','vm_highlight'];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (T[lang] && T[lang][key]) {
+      if (htmlKeys.includes(key)) el.innerHTML = T[lang][key];
+      else el.textContent = T[lang][key];
+    }
+  });
+  document.documentElement.lang = lang;
+  /* Re-apply gradient-text class after i18n overwrites textContent */
+  document.querySelectorAll('.gradient-text').forEach(el => {
+    el.classList.add('gradient-text');
+  });
+  startTerminalAnimation();
+}
+
+const terminalLines = {
+  fr: [
+    {type:'comment', text:'// Bienvenue sur mon portfolio'},
+    {type:'code', text:'<span class="keyword">const</span> étudiant = {'},
+    {type:'code', text:'  école: <span class="string">"Odisee Hogeschool"</span>,'},
+    {type:'code', text:'  année: <span class="string">"3ème année"</span>,'},
+    {type:'code', text:'  stage: <span class="string">"Fév-Mai 2027"</span>'},
+    {type:'code', text:'};'},
+  ],
+  nl: [
+    {type:'comment', text:'// Welkom op mijn portfolio'},
+    {type:'code', text:'<span class="keyword">const</span> student = {'},
+    {type:'code', text:'  school: <span class="string">"Odisee Hogeschool"</span>,'},
+    {type:'code', text:'  jaar: <span class="string">"3e jaar"</span>,'},
+    {type:'code', text:'  stage: <span class="string">"Feb-Mei 2027"</span>'},
+    {type:'code', text:'};'},
+  ],
+  en: [
+    {type:'comment', text:'// Welcome to my portfolio'},
+    {type:'code', text:'<span class="keyword">const</span> student = {'},
+    {type:'code', text:'  school: <span class="string">"Odisee Hogeschool"</span>,'},
+    {type:'code', text:'  year: <span class="string">"3rd year"</span>,'},
+    {type:'code', text:'  internship: <span class="string">"Feb-May 2027"</span>'},
+    {type:'code', text:'};'},
+  ]
+};
+
+let terminalTimer;
+function startTerminalAnimation() {
+  clearTimeout(terminalTimer);
+  const el = document.getElementById('terminal-text');
+  el.innerHTML = '';
+  const lines = terminalLines[currentLang] || terminalLines.en;
+  let i = 0;
+  function addLine() {
+    if (i >= lines.length) { el.innerHTML += '<span class="cursor"></span>'; return; }
+    const ln = lines[i];
+    const cls = ln.type === 'comment' ? ' class="comment"' : '';
+    el.innerHTML += '<div' + cls + '>' + ln.text + '</div>';
+    i++;
+    terminalTimer = setTimeout(addLine, 180);
+  }
+  addLine();
+}
+
+function scrollTo_(id) {
+  event.preventDefault();
+  const el = document.getElementById(id);
+  if (!el) return;
+  const navH = document.getElementById('nav').offsetHeight;
+  const y = el.getBoundingClientRect().top + window.scrollY - navH - 16;
+  window.scrollTo({ top: y, behavior: 'smooth' });
+  document.getElementById('navLinks').classList.remove('open');
+}
+
+function toggleMobile() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+/* Nav scroll state */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* Intersection Observer for reveals + section borders + stagger */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal, .section-border, .stagger').forEach(el => observer.observe(el));
+
+/* Expand/collapse architecture */
+function toggleDetails(btn, id) {
+  const det = document.getElementById(id);
+  const isOpen = det.classList.toggle('open');
+  btn.classList.toggle('open', isOpen);
+}
+
+/* Init */
+setLang('en');
+</script>
+</body>
+</html>
